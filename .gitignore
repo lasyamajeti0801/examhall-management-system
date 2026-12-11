@@ -1,0 +1,42 @@
+# ExamSphere
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+db.sqlite3
+backend/media/
+backend/staticfiles/
+celerybeat-schedule
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+*.local
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
