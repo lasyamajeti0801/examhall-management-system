@@ -1,0 +1,6 @@
+# Known Limitations — ExamSphere
+
+1. **Local Windows Host Toolchain**: `docker` and `redis-server` are not pre-installed globally on the current Windows host (`postgresql-x64-18` is installed and running). Local development without Docker can run with `CELERY_TASK_ALWAYS_EAGER=True` and Django Channels `InMemoryChannelLayer`, while full multi-container Redis + Celery + Daphne deployment is provided via `docker-compose.yml`.
+2. **SMTP Email Delivery**: Without an external SMTP server configured in `.env`, password reset and notification emails log to Django's console backend (`EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend`). All workflows remain fully functional via in-app notifications and token responses in debug mode.
+3. **2FA TOTP & QR Camera Permissions**: Browser camera QR scanning requires HTTPS (or `localhost`) and user camera permission; manual registration/token verification is provided as an immediate fallback.
+4. **CP-SAT Solver Time Limits**: Large problem instances (5,000–10,000+ students) use configurable solver time limits (`max_time_seconds`) and may return `FEASIBLE` (near-optimal with documented optimality gap) rather than `OPTIMAL` within tight interactive timeouts.
